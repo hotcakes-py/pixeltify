@@ -259,3 +259,54 @@ body {
 .dl-bar { height: 18px; background: #0a0a18; border: 3px solid #000; }
 .dl-fill { height: 100%; background: repeating-linear-gradient(90deg, var(--green) 0 8px, #0fbf4f 8px 16px); transition: width .3s; }
 .dl-status { font-size: 8px; color: var(--yellow); }
+
+/* ---------- DISCORD RICH PRESENCE ---------- */
+.discord-chip {
+  font-family: inherit; font-size: 8px; cursor: pointer;
+  background: #0a0a18; color: var(--dim); border: 3px solid #000;
+  box-shadow: 0 0 0 2px #2a2a4a; padding: 8px 12px;
+  display: flex; align-items: center; gap: 8px;
+}
+.discord-chip:hover { color: var(--text); border-color: #5865f2; }
+.discord-dot {
+  width: 8px; height: 8px; flex-shrink: 0;
+  background: var(--dim); box-shadow: 0 0 0 2px #000;
+}
+.discord-chip.ready .discord-dot, .rpc-state.ready .discord-dot { background: #1ed760; }
+.discord-chip.connecting .discord-dot, .rpc-state.connecting .discord-dot { background: var(--yellow); animation: blink .8s steps(2) infinite; }
+.discord-chip.error .discord-dot, .rpc-state.error .discord-dot { background: var(--pink); }
+.discord-chip.ready { color: #b9ffcd; }
+
+.modal-backdrop {
+  position: fixed; inset: 0; z-index: 100;
+  background: rgba(0, 0, 0, .75);
+  display: flex; align-items: center; justify-content: center; padding: 20px;
+}
+.modal {
+  width: min(520px, 100%); max-height: 90vh; overflow-y: auto;
+  padding: 18px; display: flex; flex-direction: column; gap: 14px;
+}
+.modal-head {
+  display: flex; align-items: center; justify-content: space-between;
+  color: #8ea1ff; font-size: 11px; border-bottom: 2px dashed #2a2a4a; padding-bottom: 10px;
+}
+.modal-x {
+  font-family: inherit; font-size: 9px; cursor: pointer;
+  background: var(--pink); color: #000; border: 3px solid #000; padding: 4px 8px;
+}
+.rpc-state {
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  font-size: 8px; color: var(--yellow); background: #0a0a18;
+  border: 3px solid #000; padding: 10px;
+}
+.rpc-state.ready { color: #7dffab; }
+.rpc-state.error { color: #ff7d9c; }
+.rpc-state .dim { width: 100%; }
+.rpc-help, .rpc-note { font-size: 8px; line-height: 1.9; color: var(--dim); }
+.rpc-help { color: var(--text); }
+.rpc-steps { font-size: 8px; line-height: 2; color: var(--dim); padding-left: 20px; }
+.rpc-steps b, .rpc-note b { color: var(--cyan); }
+.rpc-form, .rpc-row { display: flex; gap: 8px; }
+.rpc-form .pixel-input { flex: 1; min-width: 0; }
+.rpc-row .pixel-btn { flex: 1; }
+.pixel-btn:disabled { opacity: .5; cursor: default; }

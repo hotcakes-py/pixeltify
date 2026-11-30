@@ -41,6 +41,8 @@ function diskTrack(file, stored) {
     fileName: file.fileName,
     filePath: file.filePath,
     folder: file.folder || "",
+    ytId: side.ytId || meta?.ytId || "",
+    url: side.url || meta?.url || "",
   };
 }
 

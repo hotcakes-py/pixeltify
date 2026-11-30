@@ -19,6 +19,18 @@ contextBridge.exposeInMainWorld("electronAPI", {
   downloadYouTube: (payload) => ipcRenderer.invoke("download-youtube", payload),
   quitAndInstall: () => ipcRenderer.invoke("quit-and-install"),
   openExternal: (url) => ipcRenderer.invoke("open-external", url),
+  getDiscordRpcStatus: () => ipcRenderer.invoke("discord-rpc-status"),
+  setDiscordRpcClientId: (id) => ipcRenderer.invoke("discord-rpc-set-client", id),
+  setDiscordRpcEnabled: (enabled) => ipcRenderer.invoke("discord-rpc-set-enabled", enabled),
+  reconnectDiscordRpc: () => ipcRenderer.invoke("discord-rpc-reconnect"),
+  setDiscordPresence: (payload) => ipcRenderer.invoke("discord-rpc-presence", payload),
+  clearDiscordPresence: () => ipcRenderer.invoke("discord-rpc-clear"),
+  openDiscordDevelopers: () => ipcRenderer.invoke("open-discord-developers"),
+  onDiscordRpcStatus: (cb) => {
+    const listener = (_e, data) => cb(data);
+    ipcRenderer.on("discord-rpc-status", listener);
+    return () => ipcRenderer.removeListener("discord-rpc-status", listener);
+  },
   onUpdateStatus: (cb) => {
     const listener = (_e, data) => cb(data);
     ipcRenderer.on("update-status", listener);

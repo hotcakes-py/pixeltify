@@ -5,6 +5,7 @@ const { app, BrowserWindow, ipcMain, dialog, shell } = require("electron");
 const path = require("path");
 const fs = require("fs");
 const { spawn } = require("child_process");
+const discordRpc = require("./discordRpc.cjs");
 
 const isDev = !app.isPackaged;
 let mainWindow = null;
@@ -219,13 +220,49 @@ app.whenReady().then(() => {
     }
   } catch (_) {}
   createWindow();
+  try {
+    discordRpc.init(app);
+    discordRpc.onStatus((s) => {
+      try {
+        mainWindow?.webContents.send("discord-rpc-status", s);
+      } catch (_) {}
+    });
+  } catch (_) {}
   app.on("activate", () => {
     if (BrowserWindow.getAllWindows().length === 0) createWindow();
   });
 });
 
+app.on("before-quit", () => {
+  try {
+    discordRpc.shutdown();
+  } catch (_) {}
+});
+
 app.on("window-all-closed", () => {
   if (process.platform !== "darwin") app.quit();
+});
+
+// ---------- Rich Presence de Discord ----------
+ipcMain.handle("discord-rpc-status", () => discordRpc.status());
+ipcMain.handle("discord-rpc-set-client", (_e, id) => discordRpc.configure({ clientId: id }));
+ipcMain.handle("discord-rpc-set-enabled", (_e, enabled) => discordRpc.configure({ enabled }));
+ipcMain.handle("discord-rpc-reconnect", () => discordRpc.reconnect());
+ipcMain.handle("discord-rpc-presence", (_e, payload) => {
+  discordRpc.setPresence(payload);
+  return true;
+});
+ipcMain.handle("discord-rpc-clear", () => {
+  discordRpc.clearPresence();
+  return true;
+});
+ipcMain.handle("open-discord-developers", async () => {
+  try {
+    await shell.openExternal("https://discord.com/developers/applications");
+    return true;
+  } catch (_) {
+    return false;
+  }
 });
 
 // ---------- auto-actualización (lee tus releases de GitHub) ----------
