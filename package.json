@@ -2,7 +2,7 @@
   "name": "pixeltify",
   "productName": "PIXELTIFY",
   "private": true,
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Clon de Spotify retro 8-bit en Electron (Windows + Linux) - reproductor local, login y descargas de YouTube con yt-dlp + ffmpeg",
   "author": {
     "name": "PIXELTIFY",
